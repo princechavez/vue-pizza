@@ -65,7 +65,8 @@ public class PizzaAppDbContext : DbContext
 
     private void SeedData(ModelBuilder modelBuilder)
     {
-        var now = DateTime.UtcNow;
+        // Use a static datetime instead of DateTime.UtcNow to avoid EF Core migration warnings
+        var now = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc);
         var systemUser = "System";
 
         // Seed Toppings

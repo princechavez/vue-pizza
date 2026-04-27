@@ -179,55 +179,55 @@ namespace PizzaApp.Data.Migrations
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222221"),
                             BasePrice = 8.99m,
-                            CreatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "System",
                             Description = "Classic Italian pizza with fresh mozzarella, tomato sauce, and basil",
                             Name = "Margherita",
-                            UpdatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = "System"
                         },
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222222"),
                             BasePrice = 10.99m,
-                            CreatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "System",
                             Description = "America's favorite with mozzarella, tomato sauce, and pepperoni",
                             Name = "Pepperoni",
-                            UpdatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = "System"
                         },
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222223"),
                             BasePrice = 11.99m,
-                            CreatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "System",
                             Description = "Tropical delight with ham and pineapple",
                             Name = "Hawaiian",
-                            UpdatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = "System"
                         },
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222224"),
                             BasePrice = 13.99m,
-                            CreatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "System",
                             Description = "Loaded with pepperoni, sausage, bacon, and ham",
                             Name = "Meat Lovers",
-                            UpdatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = "System"
                         },
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222225"),
                             BasePrice = 12.99m,
-                            CreatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "System",
                             Description = "Garden fresh vegetables on a classic cheese pizza",
                             Name = "Veggie Supreme",
-                            UpdatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = "System"
                         });
                 });
@@ -399,133 +399,133 @@ namespace PizzaApp.Data.Migrations
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111111"),
-                            CreatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "System",
                             Description = "Fresh mozzarella cheese",
                             Name = "Mozzarella",
                             Price = 1.50m,
-                            UpdatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = "System"
                         },
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111112"),
-                            CreatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "System",
                             Description = "Classic tomato sauce",
                             Name = "Tomato Sauce",
                             Price = 0.50m,
-                            UpdatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = "System"
                         },
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111113"),
-                            CreatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "System",
                             Description = "Fresh basil leaves",
                             Name = "Basil",
                             Price = 0.75m,
-                            UpdatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = "System"
                         },
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111114"),
-                            CreatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "System",
                             Description = "Spicy pepperoni slices",
                             Name = "Pepperoni",
                             Price = 2.00m,
-                            UpdatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = "System"
                         },
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111115"),
-                            CreatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "System",
                             Description = "Sliced ham",
                             Name = "Ham",
                             Price = 2.00m,
-                            UpdatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = "System"
                         },
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111116"),
-                            CreatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "System",
                             Description = "Sweet pineapple chunks",
                             Name = "Pineapple",
                             Price = 1.50m,
-                            UpdatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = "System"
                         },
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111117"),
-                            CreatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "System",
                             Description = "Italian sausage",
                             Name = "Sausage",
                             Price = 2.00m,
-                            UpdatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = "System"
                         },
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111118"),
-                            CreatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "System",
                             Description = "Crispy bacon pieces",
                             Name = "Bacon",
                             Price = 2.50m,
-                            UpdatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = "System"
                         },
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111119"),
-                            CreatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "System",
                             Description = "Fresh bell peppers",
                             Name = "Bell Peppers",
                             Price = 1.00m,
-                            UpdatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = "System"
                         },
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-11111111111a"),
-                            CreatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "System",
                             Description = "Sliced onions",
                             Name = "Onions",
                             Price = 0.75m,
-                            UpdatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = "System"
                         },
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-11111111111b"),
-                            CreatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "System",
                             Description = "Fresh mushrooms",
                             Name = "Mushrooms",
                             Price = 1.25m,
-                            UpdatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = "System"
                         },
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-11111111111c"),
-                            CreatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             CreatedBy = "System",
                             Description = "Black olives",
                             Name = "Olives",
                             Price = 1.00m,
-                            UpdatedAt = new DateTime(2026, 4, 27, 17, 36, 16, 243, DateTimeKind.Utc).AddTicks(9930),
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
                             UpdatedBy = "System"
                         });
                 });
