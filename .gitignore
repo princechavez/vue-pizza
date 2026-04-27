@@ -1,8 +1,5 @@
-# VSCode
-.vscode/*
-!.vscode/launch.json
-!.vscode/tasks.json
-!.vscode/extensions.json
+# Plans and Documentation (do not commit)
+plans/
 
 # OS
 .DS_Store
