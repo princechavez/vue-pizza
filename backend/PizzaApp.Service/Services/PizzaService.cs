@@ -25,7 +25,8 @@ public class PizzaService : IPizzaService
                 Name = p.Name,
                 Description = p.Description,
                 BasePrice = p.BasePrice,
-                ComputedPrice = p.BasePrice + p.PizzaToppings.Sum(pt => pt.Topping.Price)
+                ComputedPrice = p.BasePrice + p.PizzaToppings.Sum(pt => pt.Topping.Price),
+                ImageUrl = p.ImageUrl
             })
             .ToListAsync();
     }
@@ -46,6 +47,7 @@ public class PizzaService : IPizzaService
             Name = pizza.Name,
             Description = pizza.Description,
             BasePrice = pizza.BasePrice,
+            ImageUrl = pizza.ImageUrl,
             Toppings = pizza.PizzaToppings.Select(pt => new ToppingDto
             {
                 Id = pt.Topping.Id,

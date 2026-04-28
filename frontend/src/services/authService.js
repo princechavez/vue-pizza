@@ -38,8 +38,16 @@ export const authService = {
    * @returns {Object|null} User object or null
    */
   getCurrentUser: () => {
-    const userJson = localStorage.getItem('user')
-    return userJson ? JSON.parse(userJson) : null
+    try {
+      const userJson = localStorage.getItem('user')
+      if (!userJson || userJson === 'undefined' || userJson === 'null') {
+        return null
+      }
+      return JSON.parse(userJson)
+    } catch (error) {
+      console.error('Error parsing user from localStorage:', error)
+      return null
+    }
   },
 
   /**
