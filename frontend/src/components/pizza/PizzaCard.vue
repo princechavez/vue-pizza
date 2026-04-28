@@ -1,52 +1,82 @@
 <template>
-  <v-card
-    class="pizza-card h-100"
-    hover
-    @click="goToDetail"
-  >
-    <v-img
-      :src="pizzaImage"
-      height="200"
-      cover
-      class="text-white"
+  <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
+    <div
+      @click="$emit('click')"
+      class="cursor-pointer"
     >
-      <v-card-title class="pizza-title">{{ pizza.name }}</v-card-title>
-    </v-img>
-
-    <v-card-text class="pt-4">
-      <p class="text-body-2 mb-3">{{ pizza.description }}</p>
+      <img
+        :src="pizza.imageUrl || pizzaImage"
+        :alt="pizza.name"
+        class="w-full h-48 object-cover"
+      />
+    </div>
+    
+    <div class="p-4">
+      <h3
+        @click="$emit('click')"
+        class="text-xl font-bold text-gray-900 mb-2 cursor-pointer hover:text-primary-600 transition-colors"
+      >
+        {{ pizza.name }}
+      </h3>
       
-      <div class="d-flex justify-space-between align-center">
-        <div>
-          <div class="text-caption text-grey">Base Price</div>
-          <div class="text-body-2">${{ pizza.basePrice.toFixed(2) }}</div>
-        </div>
-        <div class="text-right">
-          <div class="text-caption text-grey">Total Price</div>
-          <div class="text-h6 text-primary font-weight-bold">
-            ${{ pizza.computedPrice.toFixed(2) }}
-          </div>
+      <p class="text-gray-600 text-sm mb-4 line-clamp-2">
+        {{ pizza.description }}
+      </p>
+
+      <!-- Toppings Preview -->
+      <div v-if="pizza.toppings && pizza.toppings.length > 0" class="mb-4">
+        <div class="flex flex-wrap gap-1">
+          <span
+            v-for="topping in pizza.toppings.slice(0, 3)"
+            :key="topping.id"
+            class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded"
+          >
+            {{ topping.name }}
+          </span>
+          <span
+            v-if="pizza.toppings.length > 3"
+            class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded"
+          >
+            +{{ pizza.toppings.length - 3 }} more
+          </span>
         </div>
       </div>
-    </v-card-text>
-
-    <v-card-actions>
-      <v-btn
-        color="primary"
-        variant="text"
-        block
-        @click.stop="goToDetail"
-      >
-        <v-icon left>mdi-information</v-icon>
-        View Details
-      </v-btn>
-    </v-card-actions>
-  </v-card>
+      
+      <div class="flex items-center justify-between">
+        <span class="text-2xl font-bold text-primary-600">
+          ${{ (pizza.computedPrice || pizza.basePrice || 0).toFixed(2) }}
+        </span>
+        
+        <button
+          v-if="isAuthenticated"
+          @click="handleAddToCart"
+          :disabled="isAddingToCart"
+          class="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+        >
+          <svg v-if="!isAddingToCart" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+          </svg>
+          <div v-else class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+          <span>{{ isAddingToCart ? 'Adding...' : 'Add to Cart' }}</span>
+        </button>
+        
+        <button
+          v-else
+          @click="router.push('/login')"
+          class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors"
+        >
+          Login to Order
+        </button>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { ref, computed } from 'vue'
 import { useRouter } from 'vue-router'
+import { useAuth } from '../../composables/useAuth'
+import { useCart } from '../../composables/useCart'
 
 const props = defineProps({
   pizza: {
@@ -55,7 +85,13 @@ const props = defineProps({
   }
 })
 
+defineEmits(['click'])
+
 const router = useRouter()
+const { isAuthenticated } = useAuth()
+const { addToCart } = useCart()
+
+const isAddingToCart = ref(false)
 
 // Pizza images from Unsplash
 const pizzaImages = {
@@ -70,29 +106,17 @@ const pizzaImage = computed(() => {
   return pizzaImages[props.pizza.name] || 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&h=300&fit=crop'
 })
 
-const goToDetail = () => {
-  router.push({ name: 'PizzaDetail', params: { id: props.pizza.id } })
+const handleAddToCart = async () => {
+  isAddingToCart.value = true
+  try {
+    await addToCart(props.pizza.id, 1)
+    // Show success feedback (you could use a toast notification here)
+    alert('Pizza added to cart!')
+  } catch (error) {
+    console.error('Failed to add to cart:', error)
+    alert('Failed to add to cart. Please try again.')
+  } finally {
+    isAddingToCart.value = false
+  }
 }
 </script>
-
-<style scoped>
-.pizza-card {
-  cursor: pointer;
-  transition: transform 0.2s ease-in-out;
-  display: flex;
-  flex-direction: column;
-}
-
-.pizza-card:hover {
-  transform: translateY(-4px);
-}
-
-.pizza-title {
-  background: linear-gradient(to bottom, rgba(0,0,0,0.7), rgba(0,0,0,0.3));
-  text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
-}
-
-.h-100 {
-  height: 100%;
-}
-</style>

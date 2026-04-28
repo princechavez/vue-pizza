@@ -7,4 +7,5 @@ public class PizzaDto
     public string Description { get; set; } = string.Empty;
     public decimal BasePrice { get; set; }
     public decimal ComputedPrice { get; set; }
+    public string ImageUrl { get; set; } = string.Empty;
 }

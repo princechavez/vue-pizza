@@ -22,6 +22,8 @@ builder.Services.AddDbContext<PizzaAppDbContext>(options =>
 builder.Services.AddScoped<IPizzaService, PizzaService>();
 builder.Services.AddScoped<IToppingService, ToppingService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<ICartService, CartService>();
+builder.Services.AddScoped<IOrderService, OrderService>();
 
 // Configure JWT Authentication
 var jwtSettings = builder.Configuration.GetSection("JwtSettings");
@@ -44,6 +46,18 @@ builder.Services.AddAuthentication(options =>
         ValidAudience = jwtSettings["Audience"],
         IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(secretKey))
     };
+});
+
+// Configure Authorization Policies
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("StaffPolicy", policy =>
+        policy.RequireAssertion(context =>
+            context.User.HasClaim(c => c.Type == System.Security.Claims.ClaimTypes.Role &&
+                (c.Value == "Admin" || c.Value == "Cashier" || c.Value == "Kitchen"))));
+    
+    options.AddPolicy("AdminPolicy", policy =>
+        policy.RequireRole("Admin"));
 });
 
 // Configure CORS
